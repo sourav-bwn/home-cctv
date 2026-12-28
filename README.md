@@ -133,14 +133,28 @@ rtsp://192.168.x.x:8554/live
 
 ## Development
 
-Offline tests for the web API, sensor parsing, stream liveness and auth. No
-phone, camera or Telegram network needed (termux commands and the telegram
-package are stubbed):
+Offline tests for the web API, sensor parsing, stream liveness, the Telegram
+handlers and the scan-to-issue script. No phone, camera, bot token or network
+needed (termux commands, the telegram package and the GitHub calls are stubbed):
 
 ```bash
 pip install flask
 python3 -m unittest discover -s tests
 ```
+
+`tests/README.md` lists what each module covers.
+
+## Security scan
+
+Every push to `main` runs Semgrep CE with the `p/security-audit` ruleset
+(`.github/workflows/security-scan.yml`). Each new finding becomes a GitHub issue
+through `scripts/security_issues.py`, which keeps a hidden marker in the issue
+body so the same finding is never filed twice. A finding that moves to a new
+line counts as new, because the marker falls back to the line number when
+Semgrep CE leaves the fingerprint as "requires login".
+
+The issue is a lead to review, not proof of an exploitable bug. Closing it is
+enough to stop it coming back.
 
 ## License
 
